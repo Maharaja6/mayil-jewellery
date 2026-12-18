@@ -1,0 +1,48 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  @apply bg-paper text-ink font-body antialiased;
+}
+
+h1, h2, h3 {
+  @apply font-display;
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center rounded-md bg-peacock px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-peacock-dark disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-outline {
+    @apply inline-flex items-center justify-center rounded-md border border-peacock px-5 py-2.5 text-sm font-semibold text-peacock transition hover:bg-peacock-light;
+  }
+  .field {
+    @apply w-full rounded-md border border-stone-300 bg-white px-3 py-2 text-sm outline-none focus:border-peacock focus:ring-1 focus:ring-peacock;
+  }
+  .container-x {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6;
+  }
+}
+
+@media print {
+  header, footer, .no-print { display: none !important; }
+}
+
+/* review slider: cards drift from left to right, and stop while the mouse is over them */
+@keyframes slide-right {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+.review-track {
+  display: flex;
+  width: max-content;
+  animation: slide-right 45s linear infinite;
+}
+.review-slider:hover .review-track {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .review-slider { overflow-x: auto; }
+  .review-track { animation: none; }
+}

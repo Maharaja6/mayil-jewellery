@@ -1,0 +1,12 @@
+node_modules
+.next
+.vercel
+
+# secrets: never upload these
+.env.local
+.env.cloud
+.env*.local
+
+# the big original PNG images stay on your PC; the website uses the small .jpg copies
+public/products/*.png
+public/reviews/*.png
